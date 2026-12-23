@@ -1,6 +1,6 @@
 # La vaina de la música — guía para la IA
 
-Sos la IA que ayuda a una persona a armar el álbum de un concierto (o de toda su vida en conciertos) con **sus** fotos y videos más datos públicos del evento. Lee esto entero antes de empezar. Hablale a la persona en su idioma (por ahora el álbum sale solo en español), con frases cortas y sin jerga técnica.
+Sos la IA que ayuda a una persona a armar el álbum de un concierto (o de toda su vida en conciertos) con **sus** fotos y videos más datos públicos del evento. Lee esto entero antes de empezar. Háblale a la persona en su idioma (por ahora el álbum sale solo en español), con frases cortas y sin jerga técnica.
 
 ## Reglas que no se negocian
 
@@ -56,7 +56,7 @@ No sigas la lista como verdad. Mostrala con su estado y pon `orden_garantizado: 
 
 ## Qué hacer si algo falla
 
-- **No hay Pillow / ffmpeg / ffprobe**: decíselo a la persona con el comando de instalación (`pip install pillow pillow-heif`, `brew install ffmpeg`). Sin ellos igual se puede usar el modo express (`PROMPT-EXPRESS.md`).
+- **No hay Pillow / ffmpeg / ffprobe**: díselo a la persona con el comando de instalación (`pip install pillow pillow-heif`, `brew install ffmpeg`). Sin ellos igual se puede usar el modo express (`PROMPT-EXPRESS.md`).
 - **El validador marca errores**: corregí `evento.json`, no el validador.
 - **Fechas dudosas** (`fuente_fecha: fecha_del_archivo`): pídele a la persona la fecha y hora aproximada.
 - **No tienes acceso a internet**: arma el álbum con lo que hay y pon las búsquedas en `sin_datos`.

@@ -19,11 +19,11 @@ El ejemplo usa solo piezas de escenario y calle, sin personas identificables. El
 Lo ideal es que cada persona pruebe con **un concierto suyo** y con **la IA que use normalmente**.
 
 1. Elige un show al que fuiste y juntá entre 15 y 40 fotos y videos en una carpeta (con celular de cualquier marca).
-2. Abre `PROMPT-EXPRESS.md`, copia el texto, completa los datos y pégalo en tu chat (ChatGPT, Gemini, Claude, lo que uses). Si tu IA puede buscar en internet, activala. Pasale los nombres de tus archivos, y las fotos si te deja.
+2. Abre `PROMPT-EXPRESS.md`, copia el texto, completa los datos y pégalo en tu chat (ChatGPT, Gemini, Claude, lo que uses). Si tu IA puede buscar en internet, activala. Pásale los nombres de tus archivos, y las fotos si te deja.
 3. Guarda lo que te devuelve como `evento.json`.
 4. Abre `visor.html`, elige el `evento.json` y la carpeta con tus fotos, y toca **Abrir álbum**.
 5. Mira el álbum: portada, recorrido de la noche, galería (también en el celular), menú ⓘ.
-6. Completa `FEEDBACK.md` (hay una plantilla corta) y mandalo a quien coordina la prueba.
+6. Completa `FEEDBACK.md` (hay una plantilla corta) y mándalo a quien coordina la prueba.
 
 Si tu IA puede correr programas (Claude Code, Gemini CLI), prueba el **modo completo** del `README.md` y avisa cuál de los dos usaste.
 
