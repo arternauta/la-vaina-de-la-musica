@@ -1,0 +1,478 @@
+{
+ "version": "0.2",
+ "idioma": "es",
+ "evento": {
+  "tipo": "concierto",
+  "titulo": "Romeo Santos — Fórmula Vol. 3",
+  "fecha": "2023-05-23",
+  "zona_horaria": "America/Panama",
+  "lugar": {
+   "nombre": "Estadio Rod Carew",
+   "ciudad": "Ciudad de Panamá",
+   "pais": "Panamá",
+   "nota": "Estaba previsto para el 11 de mayo en Plaza Amador y se reprogramó."
+  },
+  "sets": [
+   {
+    "artista": "Nanizzie",
+    "rol": "telonero",
+    "inicio_local": "20:00",
+    "fuentes": [
+     "w5"
+    ],
+    "confianza": "media",
+    "artista_id": "nanizzie"
+   },
+   {
+    "artista": "Romeo Santos",
+    "rol": "principal",
+    "inicio_local": "23:40",
+    "fuentes": [
+     "w3",
+     "w5"
+    ],
+    "confianza": "media",
+    "artista_id": "romeo-santos"
+   }
+  ],
+  "confirmado_por_usuario": true,
+  "portada": "IMG_6276",
+  "id": "ejemplo-romeo-escenario",
+  "etiquetas": [
+   "lluvia",
+   "estadio",
+   "bachata"
+  ]
+ },
+ "capitulos": [
+  {
+   "id": "lluvia",
+   "titulo": "Lluvia y ponchos"
+  },
+  {
+   "id": "show",
+   "titulo": "El show"
+  }
+ ],
+ "media": [
+  {
+   "id": "IMG_6202",
+   "tipo": "foto",
+   "hora_local": "18:23",
+   "capitulo": "lluvia",
+   "pie": "El tráfico bajo la lluvia, desde el auto.",
+   "origen": "IMG_6202.HEIC",
+   "archivo": "media/IMG_6202.jpg",
+   "miniatura": "media/IMG_6202_t.jpg",
+   "duracion_s": 1.8
+  },
+  {
+   "id": "IMG_6216",
+   "tipo": "video",
+   "hora_local": "19:19",
+   "capitulo": "lluvia",
+   "pie": "La cancha bajo la lluvia.",
+   "origen": "IMG_6216.MOV",
+   "archivo": "media/IMG_6216.mp4",
+   "miniatura": "media/IMG_6216.jpg",
+   "clip": "media/IMG_6216.mp4",
+   "duracion_s": 4.5
+  },
+  {
+   "id": "IMG_6276",
+   "tipo": "video",
+   "hora_local": "23:39",
+   "capitulo": "show",
+   "pie": "Escenario rojo y fuegos artificiales.",
+   "origen": "IMG_6276.MOV",
+   "archivo": "media/IMG_6276.mp4",
+   "miniatura": "media/IMG_6276.jpg",
+   "clip": "media/IMG_6276.mp4",
+   "duracion_s": 30,
+   "destacado": true
+  },
+  {
+   "id": "IMG_6277",
+   "tipo": "video",
+   "hora_local": "23:41",
+   "capitulo": "show",
+   "pie": "Humo y luces blancas sobre el escenario.",
+   "origen": "IMG_6277.MOV",
+   "archivo": "media/IMG_6277.mp4",
+   "miniatura": "media/IMG_6277.jpg",
+   "clip": "media/IMG_6277.mp4",
+   "duracion_s": 20.2
+  },
+  {
+   "id": "IMG_6286",
+   "tipo": "video",
+   "hora_local": "23:52",
+   "capitulo": "show",
+   "pie": "Escenario violeta.",
+   "origen": "IMG_6286.MOV",
+   "archivo": "media/IMG_6286.mp4",
+   "miniatura": "media/IMG_6286.jpg",
+   "clip": "media/IMG_6286.mp4",
+   "duracion_s": 7.1
+  },
+  {
+   "id": "IMG_6290",
+   "tipo": "video",
+   "hora_local": "00:02",
+   "capitulo": "show",
+   "pie": "Escenario en azul y violeta.",
+   "origen": "IMG_6290.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6290.mp4",
+   "miniatura": "media/IMG_6290.jpg",
+   "clip": "media/IMG_6290.mp4",
+   "duracion_s": 30
+  },
+  {
+   "id": "IMG_6300",
+   "tipo": "video",
+   "hora_local": "00:22",
+   "capitulo": "show",
+   "pie": "Escenario violeta con la pantalla encendida.",
+   "origen": "IMG_6300.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6300.mp4",
+   "miniatura": "media/IMG_6300.jpg",
+   "clip": "media/IMG_6300.mp4",
+   "duracion_s": 30
+  },
+  {
+   "id": "IMG_6302",
+   "tipo": "video",
+   "hora_local": "00:25",
+   "capitulo": "show",
+   "pie": "Escenario verde.",
+   "origen": "IMG_6302.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6302.mp4",
+   "miniatura": "media/IMG_6302.jpg",
+   "clip": "media/IMG_6302.mp4",
+   "duracion_s": 8.7
+  },
+  {
+   "id": "IMG_6323",
+   "tipo": "video",
+   "hora_local": "00:54",
+   "capitulo": "show",
+   "pie": "Escenario azul con la pantalla.",
+   "origen": "IMG_6323.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6323.mp4",
+   "miniatura": "media/IMG_6323.jpg",
+   "clip": "media/IMG_6323.mp4",
+   "duracion_s": 14.8
+  },
+  {
+   "id": "IMG_6328",
+   "tipo": "video",
+   "hora_local": "01:02",
+   "capitulo": "show",
+   "pie": "Escenario violeta.",
+   "origen": "IMG_6328.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6328.mp4",
+   "miniatura": "media/IMG_6328.jpg",
+   "clip": "media/IMG_6328.mp4",
+   "duracion_s": 22.6
+  },
+  {
+   "id": "IMG_6329",
+   "tipo": "video",
+   "hora_local": "01:02",
+   "capitulo": "show",
+   "pie": "Escenario naranja.",
+   "origen": "IMG_6329.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6329.mp4",
+   "miniatura": "media/IMG_6329.jpg",
+   "clip": "media/IMG_6329.mp4",
+   "duracion_s": 23.4
+  },
+  {
+   "id": "IMG_6339",
+   "tipo": "video",
+   "hora_local": "01:13",
+   "capitulo": "show",
+   "pie": "Escenario naranja y rojo.",
+   "origen": "IMG_6339.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6339.mp4",
+   "miniatura": "media/IMG_6339.jpg",
+   "clip": "media/IMG_6339.mp4",
+   "duracion_s": 30
+  },
+  {
+   "id": "IMG_6340",
+   "tipo": "video",
+   "hora_local": "01:14",
+   "capitulo": "show",
+   "pie": "Escenario naranja.",
+   "origen": "IMG_6340.MOV",
+   "dia_siguiente": true,
+   "archivo": "media/IMG_6340.mp4",
+   "miniatura": "media/IMG_6340.jpg",
+   "clip": "media/IMG_6340.mp4",
+   "duracion_s": 18.9
+  }
+ ],
+ "modulos": {
+  "linea_de_tiempo": {
+   "fuentes": [
+    "a1",
+    "w3",
+    "w5"
+   ],
+   "confianza": "alta",
+   "hitos": [
+    {
+     "hora_local": "18:23",
+     "texto": "En el auto, con tráfico y lluvia"
+    },
+    {
+     "hora_local": "20:00",
+     "texto": "Empieza la telonera, Nanizzie (según la prensa)"
+    },
+    {
+     "hora_local": "23:37",
+     "texto": "Primer video del escenario en tus archivos"
+    },
+    {
+     "hora_local": "23:40",
+     "texto": "Sale Romeo Santos (entre las 23:40 y las 23:45, según la prensa)"
+    },
+    {
+     "hora_local": "01:37",
+     "dia_siguiente": true,
+     "texto": "Última toma de la noche"
+    }
+   ]
+  },
+  "clima": {
+   "fuentes": [
+    "w3",
+    "w5",
+    "w9"
+   ],
+   "confianza": "alta",
+   "estado": "lluvia",
+   "detalle": "Lluvia persistente durante el show y el piso del escenario mojado; entre 25 y 27 °C con humedad cercana al 90 %.",
+   "temperatura_c": 25.8,
+   "lluvia_mm": null,
+   "humedad_pct": 90
+  },
+  "gira": {
+   "fuentes": [
+    "w7",
+    "w1",
+    "w2"
+   ],
+   "confianza": "alta",
+   "nombre": "Fórmula Vol. 3 Tour",
+   "disco": "Fórmula, Vol. 3 (2022)",
+   "inicio": "10 de febrero de 2023, en Lima",
+   "detalle": "88 conciertos en 6 tramos hasta diciembre de 2023, con cerca de un millón de asistentes y US$106,2 millones recaudados. Panamá fue la fecha del 23 de mayo; el show estaba previsto para el 11 de mayo en Plaza Amador."
+  },
+  "lugar_ficha": {
+   "fuentes": [
+    "w1",
+    "w2"
+   ],
+   "confianza": "media",
+   "detalle": "Estadio Rod Carew (Estadio Nacional), Ciudad de Panamá. Al pasar del Plaza Amador al Rod Carew se abrió una grada general desde US$15 más cargos.",
+   "capacidad": null
+  },
+  "setlist": {
+   "fuentes": [
+    "w5",
+    "w3"
+   ],
+   "confianza": "media",
+   "estado": "referencia_prensa",
+   "orden_garantizado": false,
+   "nota": "No existe un setlist verificado de este show (setlist.fm no lo tiene). La lista sigue el orden en que lo narra la reseña de La Estrella, que puede estar incompleta. TVN cuenta que abrió con «El pañuelo» y que cantó al menos 30 canciones.",
+   "canciones": [
+    "El pañuelo",
+    "La diabla",
+    "Eres mía",
+    "Mar",
+    "Cancioncitas de amor",
+    "Odio",
+    "Inmortal",
+    "Bebo",
+    "Ayúdame",
+    "Promise",
+    "Imitadora",
+    "Necio",
+    "Perro",
+    "Llévame contigo",
+    "Sobredosis",
+    "Bella y sensual",
+    "Siri",
+    "Volví",
+    "Ella quiere beber",
+    "El farsante",
+    "X si volvemos",
+    "Noche de sexo",
+    "Suegra",
+    "Boomerang",
+    "Solo conmigo",
+    "Hilito",
+    "Yo quisiera amarla",
+    "Su veneno",
+    "Dile al amor",
+    "Angelito",
+    "El perdedor",
+    "Enséñame a olvidar",
+    "El malo",
+    "Todavía me amas",
+    "Amor de madre",
+    "Infieles",
+    "Mi corazoncito",
+    "Un beso",
+    "La boda",
+    "Obsesión",
+    "Sus huellas",
+    "Propuesta indecente"
+   ]
+  },
+  "prensa": [
+   {
+    "tipo": "resena",
+    "titulo": "Una vibrante cita con «Cancioncitas de amor» junto a Romeo Santos",
+    "medio": "La Estrella de Panamá",
+    "fecha": "25/05/2023",
+    "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/vibrante-cita-cancioncitas-amor-romeo-AELE491735",
+    "resumen": "Narra la noche de lluvia en el Rod Carew, con miles de personas cantando y un repertorio que va de «El pañuelo» a «Propuesta indecente». Menciona a la telonera, Nanizzie."
+   },
+   {
+    "tipo": "cronica",
+    "titulo": "¡Lo dieron todo! Ni la lluvia detuvo el concierto de Romeo Santos en Panamá",
+    "medio": "TVN",
+    "fecha": "24/05/2023",
+    "url": "https://www.tvn-2.com/entretenimiento/dieron-lluvia-detuvo-concierto-romeo_1_2054631.html",
+    "resumen": "Cuenta que llovió gran parte de la noche, que hubo tráfico pesado desde las 18:30 y que Romeo salió cerca de las 23:45, con tres cambios de vestuario y más de 30 canciones."
+   },
+   {
+    "tipo": "anuncio",
+    "titulo": "Reprograman el concierto de Romeo Santos en Panamá; ahora será el 23 de mayo en el Rod Carew",
+    "medio": "La Prensa",
+    "url": "https://www.prensa.com/vivir/reprograman-el-concierto-de-romeo-santos-en-panama-ahora-sera-el-23-de-mayo/",
+    "resumen": "Anuncia el cambio de fecha y de sede: del 11 de mayo en Plaza Amador al 23 de mayo en el Rod Carew."
+   },
+   {
+    "tipo": "nota_previa",
+    "titulo": "Romeo Santos en Panamá: un espectáculo cargado de romanticismo",
+    "medio": "Panamá América",
+    "fecha": "17/01/2023",
+    "url": "https://www.panamaamerica.com.pa/variedades/romeo-santos-en-panama-un-espectaculo-cargado-de-romanticismo-1217040",
+    "resumen": "Nota de enero, antes del cambio de fecha: la productora prometía un «mega show» con pantallas y gradería."
+   }
+  ],
+  "artista_ficha": {
+   "fuentes": [
+    "w8"
+   ],
+   "confianza": "alta",
+   "nombre": "Romeo Santos",
+   "url": "https://es.wikipedia.org/wiki/Romeo_Santos",
+   "datos": [
+    {
+     "etiqueta": "Nació",
+     "valor": "21 de julio de 1981, El Bronx, Nueva York"
+    },
+    {
+     "etiqueta": "Se lo conoce como",
+     "valor": "El Rey de la Bachata"
+    },
+    {
+     "etiqueta": "Antes",
+     "valor": "Voz y compositor principal de Aventura (dejó el grupo en 2011)"
+    },
+    {
+     "etiqueta": "Primer disco solista",
+     "valor": "Fórmula, Vol. 1 (2011)"
+    }
+   ],
+   "resumen": [
+    "Cantante, compositor y productor estadounidense, hijo de padre dominicano y madre puertorriqueña.",
+    "Su primer disco solista trajo «You» y «Promise» (a dúo con Usher), ambos número uno en Hot Latin Songs.",
+    "En 2012 llenó el Madison Square Garden y en 2014 dio dos conciertos en el Yankee Stadium.",
+    "Fórmula, Vol. 3 se anunció en febrero de 2022 y dio origen a la gira que pasó por Panamá."
+   ]
+  }
+ },
+ "sin_datos": [
+  "setlist_verificado",
+  "capacidad_del_estadio",
+  "lluvia_medida_en_mm (el modelo meteorológico no la registra; la prensa sí reporta lluvia)",
+  "entrada (sector, asiento, precio)",
+  "poster_o_flyer_oficial (no se encontró imagen oficial con crédito)",
+  "fotos_oficiales_del_show (no hay galería con crédito de fotógrafo)",
+  "hechos_del_dia_23_05_2023 (sin fuente fechada verificable)",
+  "canciones_mas_escuchadas_esa_semana (no se pudo verificar)"
+ ],
+ "fuentes": [
+  {
+   "id": "a1",
+   "tipo": "archivos",
+   "titulo": "Fecha y hora de captura de 213 fotos y videos (hora Panamá = UTC-5)"
+  },
+  {
+   "id": "w1",
+   "tipo": "web",
+   "titulo": "La Prensa: reprograman el concierto",
+   "url": "https://www.prensa.com/vivir/reprograman-el-concierto-de-romeo-santos-en-panama-ahora-sera-el-23-de-mayo/"
+  },
+  {
+   "id": "w2",
+   "tipo": "web",
+   "titulo": "La Estrella: el concierto cambia de fecha",
+   "url": "https://www.laestrella.com.pa/panama/nacional/concierto-romeo-santos-cambia-fecha-AELE490303"
+  },
+  {
+   "id": "w3",
+   "tipo": "web",
+   "titulo": "TVN: ni la lluvia detuvo el concierto",
+   "url": "https://www.tvn-2.com/entretenimiento/dieron-lluvia-detuvo-concierto-romeo_1_2054631.html"
+  },
+  {
+   "id": "w5",
+   "tipo": "web",
+   "titulo": "La Estrella: reseña del concierto (25/05/2023)",
+   "url": "https://www.laestrella.com.pa/vida-y-cultura/farandula/vibrante-cita-cancioncitas-amor-romeo-AELE491735"
+  },
+  {
+   "id": "w7",
+   "tipo": "web",
+   "titulo": "Wikipedia: Fórmula, Vol. 3: La Gira (cifras de la gira)",
+   "url": "https://en.wikipedia.org/wiki/F%C3%B3rmula,_Vol._3:_La_Gira"
+  },
+  {
+   "id": "w8",
+   "tipo": "web",
+   "titulo": "Wikipedia: Romeo Santos",
+   "url": "https://es.wikipedia.org/wiki/Romeo_Santos"
+  },
+  {
+   "id": "w9",
+   "tipo": "web",
+   "titulo": "Open-Meteo: datos meteorológicos históricos (modelo, malla de ~25 km)",
+   "url": "https://open-meteo.com/en/docs/historical-weather-api",
+   "consultada": "2026-12-22"
+  }
+ ],
+ "privacidad": {
+  "publicar_nombres": false,
+  "nota": "Álbum de ejemplo: solo escenario y calle, sin personas identificables."
+ },
+ "generado_con": {
+  "herramienta": "Claude Code",
+  "modelo": "Claude Sonnet 5.5",
+  "fecha": "2026-12-22"
+ }
+}

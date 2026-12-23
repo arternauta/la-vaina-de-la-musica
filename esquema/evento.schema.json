@@ -1,0 +1,710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "la-vaina-de-la-musica/evento.schema.json",
+  "title": "Evento (un álbum = un evento.json)",
+  "description": "Contrato de datos. Todo lo que muestra la página sale de este archivo. Solo evento y media son obligatorios; el resto son módulos que aparecen únicamente si hay datos.",
+  "type": "object",
+  "required": [
+    "version",
+    "evento",
+    "media"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "description": "Versión del contrato. Los álbumes 0.1 siguen siendo válidos."
+    },
+    "idioma": {
+      "type": "string",
+      "default": "es"
+    },
+    "evento": {
+      "type": "object",
+      "required": [
+        "titulo",
+        "fecha"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "concierto",
+            "festival",
+            "show_chico",
+            "otro"
+          ],
+          "default": "concierto"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Día local de inicio del evento"
+        },
+        "zona_horaria": {
+          "type": "string",
+          "description": "IANA, ej. America/Panama. Las horas de media y de sets son locales a esta zona."
+        },
+        "lugar": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "type": "string"
+            },
+            "ciudad": {
+              "type": "string"
+            },
+            "pais": {
+              "type": "string"
+            },
+            "nota": {
+              "type": "string"
+            }
+          }
+        },
+        "sets": {
+          "type": "array",
+          "description": "Una entrada por artista y escenario. Un show chico tiene 1; un festival, muchos.",
+          "items": {
+            "type": "object",
+            "required": [
+              "artista"
+            ],
+            "properties": {
+              "artista": {
+                "type": "string"
+              },
+              "rol": {
+                "enum": [
+                  "principal",
+                  "telonero",
+                  "invitado",
+                  "otro"
+                ],
+                "default": "principal"
+              },
+              "escenario": {
+                "type": "string"
+              },
+              "inicio_local": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "fin_local": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$"
+              },
+              "fuentes": {
+                "$ref": "#/$defs/refs"
+              },
+              "confianza": {
+                "$ref": "#/$defs/confianza"
+              },
+              "artista_id": {
+                "type": "string",
+                "description": "Identificador estable del artista (ej. mb:<uuid de MusicBrainz>). Si falta, el índice usa el nombre normalizado."
+              }
+            }
+          }
+        },
+        "confirmado_por_usuario": {
+          "type": "boolean",
+          "description": "La IA propone el evento y la persona lo confirma antes de armar el álbum."
+        },
+        "portada": {
+          "type": "string",
+          "description": "id de una pieza de media para la portada. Si falta, se usa la primera destacada."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Identificador estable (slug). Lo usa el índice de vida."
+        },
+        "etiquetas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ej.: primera-vez, lluvia, festival. Sirven para filtrar el índice."
+        },
+        "portada_externa": {
+          "type": "object",
+          "description": "Foto de portada (hero) que NO es de la persona, p. ej. una foto del artista con licencia libre o con permiso explícito de la persona. Opcional. Se guarda en media/ y se muestra con su crédito y licencia.",
+          "required": [
+            "archivo",
+            "credito",
+            "licencia",
+            "url"
+          ],
+          "properties": {
+            "archivo": {
+              "type": "string"
+            },
+            "credito": {
+              "type": "string",
+              "description": "Autor"
+            },
+            "licencia": {
+              "type": "string",
+              "description": "Ej. CC BY-SA 2.0, o 'permiso de la persona'"
+            },
+            "url": {
+              "type": "string",
+              "description": "Página de origen"
+            },
+            "fecha": {
+              "type": "string",
+              "description": "Fecha de la foto (año o AAAA-MM-DD): se muestra, para no hacerla pasar por foto de ese día"
+            },
+            "posicion": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "capitulos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "titulo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tipo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "foto",
+              "video",
+              "live"
+            ],
+            "description": "live = foto con clip corto (Live Photo)"
+          },
+          "archivo": {
+            "type": "string",
+            "description": "Ruta relativa al evento.json (copia liviana). Si falta, el modo visor usa `origen`."
+          },
+          "miniatura": {
+            "type": "string"
+          },
+          "clip": {
+            "type": "string",
+            "description": "Video asociado (live) o el mismo video"
+          },
+          "duracion_s": {
+            "type": "number"
+          },
+          "hora_local": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "dia_siguiente": {
+            "type": "boolean",
+            "description": "true si pasó la medianoche"
+          },
+          "capitulo": {
+            "type": "string"
+          },
+          "pie": {
+            "type": "string",
+            "description": "Solo lo que se ve o lo que la persona escribió. Nada inventado."
+          },
+          "destacado": {
+            "type": "boolean"
+          },
+          "publico": {
+            "type": "boolean",
+            "default": true,
+            "description": "false = no se muestra (privacidad)"
+          },
+          "origen": {
+            "type": "string",
+            "description": "Archivo original (solo referencia, no se publica)"
+          },
+          "origen_clip": {
+            "type": "string",
+            "description": "Archivo original del clip (Live Photo)"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "archivo"
+            ]
+          },
+          {
+            "required": [
+              "origen"
+            ]
+          }
+        ]
+      }
+    },
+    "modulos": {
+      "type": "object",
+      "description": "Todos opcionales. Si un módulo falta, la página no muestra su ficha.",
+      "properties": {
+        "linea_de_tiempo": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "hitos": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "hora_local",
+                  "texto"
+                ],
+                "properties": {
+                  "hora_local": {
+                    "type": "string"
+                  },
+                  "dia_siguiente": {
+                    "type": "boolean"
+                  },
+                  "texto": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "numeros": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "archivos": {
+              "type": "integer"
+            },
+            "fotos": {
+              "type": "integer"
+            },
+            "videos": {
+              "type": "integer"
+            },
+            "primera_toma_local": {
+              "type": "string"
+            },
+            "ultima_toma_local": {
+              "type": "string"
+            }
+          }
+        },
+        "clima": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "estado": {
+              "type": "string"
+            },
+            "detalle": {
+              "type": "string"
+            },
+            "temperatura_c": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "lluvia_mm": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "humedad_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "gira": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "nombre": {
+              "type": "string"
+            },
+            "disco": {
+              "type": "string"
+            },
+            "inicio": {
+              "type": "string"
+            },
+            "detalle": {
+              "type": "string"
+            }
+          }
+        },
+        "lugar_ficha": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "detalle": {
+              "type": "string"
+            },
+            "capacidad": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "setlist": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "estado": {
+              "enum": [
+                "verificado",
+                "referencia_prensa",
+                "propio_de_mis_videos",
+                "ninguno"
+              ],
+              "description": "verificado = fuente que lista ESTE show. referencia_prensa = narrado en una nota, orden no garantizado. ninguno = no se encontró."
+            },
+            "orden_garantizado": {
+              "type": "boolean"
+            },
+            "canciones": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "titulo"
+                    ],
+                    "properties": {
+                      "titulo": {
+                        "type": "string"
+                      },
+                      "hora_local": {
+                        "type": "string"
+                      },
+                      "media": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "ids de media donde se escucha esta canción"
+                      },
+                      "nota": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "nota": {
+              "type": "string"
+            }
+          }
+        },
+        "entrada": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "sector": {
+              "type": "string"
+            },
+            "asiento": {
+              "type": "string"
+            },
+            "precio": {
+              "type": "string"
+            },
+            "imagen": {
+              "type": "string"
+            }
+          }
+        },
+        "prensa": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "titulo",
+              "url"
+            ],
+            "properties": {
+              "titulo": {
+                "type": "string"
+              },
+              "medio": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "resumen": {
+                "type": "string"
+              },
+              "tipo": {
+                "enum": [
+                  "resena",
+                  "cronica",
+                  "nota_previa",
+                  "anuncio"
+                ]
+              },
+              "fecha": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "contexto_dia": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "personal": {
+          "type": "object",
+          "properties": {
+            "con_quien": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "veces_visto": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "momento_favorito": {
+              "type": "string"
+            },
+            "nota": {
+              "type": "string"
+            },
+            "preguntas_pendientes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "material_oficial": {
+          "type": "array",
+          "description": "Flyer, póster, foto de prensa. Siempre con crédito y fuente.",
+          "items": {
+            "type": "object",
+            "required": [
+              "tipo",
+              "credito"
+            ],
+            "properties": {
+              "tipo": {
+                "enum": [
+                  "flyer",
+                  "poster",
+                  "foto_prensa",
+                  "entrada_oficial",
+                  "otro"
+                ]
+              },
+              "titulo": {
+                "type": "string"
+              },
+              "archivo": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "credito": {
+                "type": "string"
+              },
+              "fuentes": {
+                "$ref": "#/$defs/refs"
+              }
+            }
+          }
+        },
+        "playlist": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "servicio": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "titulo": {
+              "type": "string"
+            }
+          }
+        },
+        "artista_ficha": {
+          "$ref": "#/$defs/modulo",
+          "properties": {
+            "nombre": {
+              "type": "string"
+            },
+            "resumen": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Frases propias (paráfrasis), no copiadas"
+            },
+            "datos": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "etiqueta",
+                  "valor"
+                ],
+                "properties": {
+                  "etiqueta": {
+                    "type": "string"
+                  },
+                  "valor": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "url": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "sin_datos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lo que se buscó y no se encontró. La página lo muestra como 'sin datos', nunca lo rellena."
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tipo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "archivos",
+              "web",
+              "usuario"
+            ]
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "consultada": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "privacidad": {
+      "type": "object",
+      "properties": {
+        "publicar_nombres": {
+          "type": "boolean",
+          "default": false
+        },
+        "nota": {
+          "type": "string"
+        }
+      },
+      "description": "El evento.json NUNCA guarda coordenadas GPS: eso queda solo en inventario.json local."
+    },
+    "generado_con": {
+      "type": "object",
+      "properties": {
+        "herramienta": {
+          "type": "string"
+        },
+        "modelo": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string"
+        }
+      },
+      "description": "Qué IA armó el álbum y cuándo (para depurar y dar crédito)."
+    }
+  },
+  "$defs": {
+    "confianza": {
+      "enum": [
+        "alta",
+        "media",
+        "baja"
+      ]
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ids de fuentes[]"
+    },
+    "modulo": {
+      "type": "object",
+      "properties": {
+        "fuentes": {
+          "$ref": "#/$defs/refs"
+        },
+        "confianza": {
+          "$ref": "#/$defs/confianza"
+        }
+      }
+    }
+  }
+}

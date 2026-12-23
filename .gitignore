@@ -1,0 +1,9 @@
+# Tus fotos, videos y datos personales NO se suben al repositorio.
+albumes/
+privado/
+inventario*.json
+*.bak
+*.zip
+.DS_Store
+__pycache__/
+# El ejemplo público (ejemplo/) sí se versiona.

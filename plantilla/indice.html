@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<style>
+:root{--bg:#0a0910;--fg:#f3f0ff;--muted:#9a94b5;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045);--a1:#8b5cf6;--a2:#ff8a3d;
+ --disp:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.h{padding:90px 0 40px;background:radial-gradient(80% 60% at 20% 0%,color-mix(in srgb,var(--a1) 35%,transparent),transparent 70%)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--a2);margin-bottom:12px}
+h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(46px,11vw,120px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:34px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1}
+.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);font-family:var(--mono);font-size:13px;margin-top:8px}
+h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(26px,4vw,38px);margin:54px 0 18px}
+h2 small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--a2);margin-bottom:8px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.filtros input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--fg);padding:10px 16px;border-radius:999px;font-size:15px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--fg);cursor:pointer}
+.chip.on{background:var(--a2);color:#000;border-color:var(--a2)}
+.year{font-family:var(--disp);font-weight:900;font-size:clamp(40px,8vw,84px);color:color-mix(in srgb,var(--a1) 60%,#fff);opacity:.9;margin:34px 0 12px;line-height:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;display:block;border-radius:16px;overflow:hidden;background:#17151f;border:1px solid var(--line);aspect-ratio:3/4;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,rgba(5,4,9,.92))}
+.card .t{position:absolute;left:16px;right:16px;bottom:14px}
+.card .f{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--a2);text-transform:uppercase}
+.card h3{font-family:var(--disp);text-transform:uppercase;font-size:24px;line-height:1.02;margin:4px 0}
+.card p{font-size:13px;color:#d8d3ee}
+.card .sin{position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 40%,#15131f),#15131f)}
+.rank{list-style:none}
+.rank li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rank .n{font-family:var(--mono);color:var(--muted)}
+.rank .bar{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--a1),var(--a2));margin-top:5px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.vacio{color:var(--muted);padding:30px 0}
+footer{padding:50px 0 70px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="h"><div class="wrap">
+  <div class="kicker" id="quien"></div><h1 id="tit"></h1>
+  <div class="stats" id="stats"></div><div class="sub" id="rango"></div>
+</div></header>
+<main class="wrap">
+  <h2><small>LÍNEA DE TIEMPO</small>Todos los shows</h2>
+  <div class="filtros" id="filtros"></div>
+  <div id="lista"></div>
+  <div class="dos">
+    <div><h2><small>ARTISTAS</small>Los más vistos</h2><ol class="rank" id="artistas"></ol></div>
+    <div><h2><small>LUGARES</small>Ciudades</h2><ol class="rank" id="ciudades"></ol></div>
+  </div>
+</main>
+<footer><div class="wrap">Armado con La vaina de la música</div></footer>
+<script id="datos" type="application/json">__DATOS__</script>
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("datos").textContent), A = D.albumes;
+function h(t,a,k){var e=document.createElement(t);for(var x in (a||{})){var v=a[x];if(v==null||v===false)continue;if(x==="class")e.className=v;else if(x==="text")e.textContent=v;else e.setAttribute(x,v);}
+  (function f(l){(Array.isArray(l)?l:[l]).forEach(function(c){if(c==null)return;if(Array.isArray(c))return f(c);e.appendChild(typeof c==="string"?document.createTextNode(c):c);});})(k||[]);return e;}
+function uniq(a){return Object.keys(a.reduce(function(o,x){if(x)o[x]=1;return o;},{}));}
+function conteo(arr){var o={};arr.forEach(function(x){if(x)o[x]=(o[x]||0)+1;});return Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});}
+var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function fecha(f){var p=f.split("-");return +p[2]+" "+MES[+p[1]-1]+" "+p[0];}
+document.getElementById("tit").textContent = D.titulo;
+document.getElementById("quien").textContent = D.nombre ? "de " + D.nombre : "tu vida en vivo";
+
+/* estadísticas */
+var principales = []; var nombres = {};
+A.forEach(function(a){ a.artistas.forEach(function(s){ nombres[s.id]=s.nombre; if(s.rol==="principal") principales.push(s.id); }); });
+var anios = uniq(A.map(function(a){return a.fecha.slice(0,4);}));
+var st = [[A.length,"shows"],[uniq(principales).length,"artistas"],[uniq(A.map(function(a){return a.ciudad;})).length,"ciudades"],[uniq(A.map(function(a){return a.pais;})).length,"países"],[anios.length,"años"],[A.reduce(function(n,a){return n+a.piezas;},0),"momentos guardados"]];
+var sEl = document.getElementById("stats");
+st.forEach(function(s){ sEl.appendChild(h("div",{class:"stat"},[h("b",{text:String(s[0])}),h("span",{text:s[1]})])); });
+document.getElementById("rango").textContent = "Del " + fecha(A[0].fecha) + " al " + fecha(A[A.length-1].fecha);
+
+/* filtros */
+var estado = {q:"",tag:null,anio:null};
+var fEl = document.getElementById("filtros");
+var inp = h("input",{type:"search",placeholder:"Buscar artista, lugar o ciudad",id:"q","aria-label":"Buscar"});
+fEl.appendChild(inp);
+var chips = [];
+anios.sort().reverse().forEach(function(y){ var c=h("button",{class:"chip",type:"button",text:y}); c.onclick=function(){estado.anio=estado.anio===y?null:y;pintar();}; chips.push([c,"anio",y]); fEl.appendChild(c); });
+uniq([].concat.apply([],A.map(function(a){return a.etiquetas;}))).sort().forEach(function(t){ var c=h("button",{class:"chip",type:"button",text:"#"+t}); c.onclick=function(){estado.tag=estado.tag===t?null:t;pintar();}; chips.push([c,"tag",t]); fEl.appendChild(c); });
+inp.oninput = function(){ estado.q = inp.value.toLowerCase(); pintar(); };
+
+function pasa(a){
+  if (estado.anio && a.fecha.slice(0,4)!==estado.anio) return false;
+  if (estado.tag && a.etiquetas.indexOf(estado.tag)<0) return false;
+  if (estado.q){ var txt=[a.titulo,a.lugar,a.ciudad,a.pais].concat(a.artistas.map(function(s){return s.nombre;})).join(" ").toLowerCase(); if (txt.indexOf(estado.q)<0) return false; }
+  return true;
+}
+function pintar(){
+  chips.forEach(function(c){ c[0].classList.toggle("on", estado[c[1]]===c[2]); });
+  var L = document.getElementById("lista"); L.textContent = "";
+  var vis = A.filter(pasa).sort(function(a,b){return a.fecha<b.fecha?1:-1;});
+  if (!vis.length){ L.appendChild(h("p",{class:"vacio",text:"Ningún show coincide con ese filtro."})); return; }
+  var ya = null, cont = null;
+  vis.forEach(function(a){
+    var y = a.fecha.slice(0,4);
+    if (y!==ya){ ya=y; L.appendChild(h("div",{class:"year",text:y})); cont=h("div",{class:"cards"}); L.appendChild(cont); }
+    var card = h("a",{class:"card",href:encodeURI(a.href)},[
+      a.portada ? h("img",{src:encodeURI(a.portada),alt:"",loading:"lazy"}) : h("div",{class:"sin"}),
+      h("div",{class:"t"},[h("div",{class:"f",text:fecha(a.fecha)}),h("h3",{text:a.titulo}),h("p",{text:[a.lugar,a.ciudad].filter(Boolean).join(" · ")})])]);
+    cont.appendChild(card);
+  });
+}
+function ranking(el, pares, max){
+  el.textContent = ""; var top = pares.slice(0,max||10), m = top.length ? top[0][1] : 1;
+  top.forEach(function(p,i){ el.appendChild(h("li",null,[h("span",{class:"n",text:String(i+1).padStart(2,"0")}),h("div",null,[h("div",{text:p[0]}),h("div",{class:"bar",style:"width:"+Math.max(6,p[1]/m*100)+"%"})]),h("b",{text:String(p[1])})])); });
+}
+ranking(document.getElementById("artistas"), conteo(principales).map(function(p){return [nombres[p[0]],p[1]];}));
+ranking(document.getElementById("ciudades"), conteo(A.map(function(a){return a.ciudad;})));
+pintar();
+})();
+</script>
+</body>
+</html>
