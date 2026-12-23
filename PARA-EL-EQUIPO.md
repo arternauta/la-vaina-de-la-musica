@@ -4,31 +4,31 @@
 Una persona le pasa a una IA las fotos y videos de un concierto. La IA arma un **álbum web** (un `index.html` que se abre con doble clic) con sus momentos ordenados por hora y los datos públicos del show: setlist, clima, gira, prensa, ficha del artista. No inventa datos: cada dato lleva fuente y lo que no encuentra no se muestra.
 
 ## Verlo en 2 minutos
-1. Abrí `ejemplo/romeo-escenario/index.html` en el navegador (mejor Chrome o Safari).
-2. Tocá **▶ Mirá la noche**: recorrido de ~1 minuto con la hora en pantalla.
-3. Tocá el botón **ⓘ** (abajo a la derecha): fuentes y lo que no se encontró. Esos detalles no están en la presentación a propósito.
-4. Probá también **▶ Reproducir este capítulo** y, en el celular, la galería.
+1. Abre `ejemplo/romeo-escenario/index.html` en el navegador (mejor Chrome o Safari).
+2. Toca **▶ Mira la noche**: recorrido de ~1 minuto con la hora en pantalla.
+3. Toca el botón **ⓘ** (abajo a la derecha): fuentes y lo que no se encontró. Esos detalles no están en la presentación a propósito.
+4. Prueba también **▶ Reproducir este capítulo** y, en el celular, la galería.
 
 El ejemplo usa solo piezas de escenario y calle, sin personas identificables. El álbum completo de la persona que lo armó no viene en este paquete.
 
 ## Cómo se usa
-- **Modo completo** (una IA que corre programas, tipo Claude Code o Gemini CLI): abrir esta carpeta y decir "Leé AGENTS.md y armame el álbum. Mis fotos están en <carpeta>". Está en `README.md`.
+- **Modo completo** (una IA que corre programas, tipo Claude Code o Gemini CLI): abrir esta carpeta y decir "Lee AGENTS.md y armame el álbum. Mis fotos están en <carpeta>". Está en `README.md`.
 - **Modo express** (un chat común): `PROMPT-EXPRESS.md` + `visor.html`. La IA devuelve un `evento.json` y la persona lo abre en el visor con su carpeta de fotos. No se instala nada.
 
 ## Cómo probarlo (15–20 minutos)
 Lo ideal es que cada persona pruebe con **un concierto suyo** y con **la IA que use normalmente**.
 
-1. Elegí un show al que fuiste y juntá entre 15 y 40 fotos y videos en una carpeta (con celular de cualquier marca).
-2. Abrí `PROMPT-EXPRESS.md`, copiá el texto, completá los datos y pegalo en tu chat (ChatGPT, Gemini, Claude, lo que uses). Si tu IA puede buscar en internet, activala. Pasale los nombres de tus archivos, y las fotos si te deja.
-3. Guardá lo que te devuelve como `evento.json`.
-4. Abrí `visor.html`, elegí el `evento.json` y la carpeta con tus fotos, y tocá **Abrir álbum**.
-5. Mirá el álbum: portada, recorrido de la noche, galería (también en el celular), menú ⓘ.
-6. Completá `FEEDBACK.md` (hay una plantilla corta) y mandalo a quien coordina la prueba.
+1. Elige un show al que fuiste y juntá entre 15 y 40 fotos y videos en una carpeta (con celular de cualquier marca).
+2. Abre `PROMPT-EXPRESS.md`, copia el texto, completa los datos y pégalo en tu chat (ChatGPT, Gemini, Claude, lo que uses). Si tu IA puede buscar en internet, activala. Pasale los nombres de tus archivos, y las fotos si te deja.
+3. Guarda lo que te devuelve como `evento.json`.
+4. Abre `visor.html`, elige el `evento.json` y la carpeta con tus fotos, y toca **Abrir álbum**.
+5. Mira el álbum: portada, recorrido de la noche, galería (también en el celular), menú ⓘ.
+6. Completa `FEEDBACK.md` (hay una plantilla corta) y mandalo a quien coordina la prueba.
 
-Si tu IA puede correr programas (Claude Code, Gemini CLI), probá el **modo completo** del `README.md` y avisá cuál de los dos usaste.
+Si tu IA puede correr programas (Claude Code, Gemini CLI), prueba el **modo completo** del `README.md` y avisa cuál de los dos usaste.
 
 **Qué nos importa que mires**
-- ¿La IA entendió las instrucciones o se perdió? ¿Inventó algo? (Revisá fechas, setlist y reseñas.)
+- ¿La IA entendió las instrucciones o se perdió? ¿Inventó algo? (Revisa fechas, setlist y reseñas.)
 - ¿El `evento.json` que devolvió abre en el visor sin errores?
 - ¿Le faltó algo que esperabas ver? ¿Sobró algo?
 - ¿El recorrido de la noche te gustó o se hizo largo?

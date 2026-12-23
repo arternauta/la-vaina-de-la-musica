@@ -265,7 +265,7 @@ var L = {
   fecha:function(dia,d,m,y){return dia+" "+d+" de "+m+" de "+y;},
   tipo:{concierto:"concierto",festival:"festival",show_chico:"show chico",otro:"evento"},
   rol:{principal:"principal",telonero:"telonero",invitado:"invitado",otro:"artista"},
-  foto:"Foto",verCap:"Reproducir este capítulo",verTodo:"Ver los",noche:"Mirá la noche",nocheFin:"Fin de la noche",nocheOtra:"Verla de nuevo",nocheCerrar:"Cerrar",momentos:"momentos",momento:"momento",clima:"clima",setref:"setlist: referencia de prensa",entradaRec:"Entrada de recuerdo",lugar:"Lugar",gira:"Gira",
+  foto:"Foto",verCap:"Reproducir este capítulo",verTodo:"Ver los",noche:"Mira la noche",nocheFin:"Fin de la noche",nocheOtra:"Verla de nuevo",nocheCerrar:"Cerrar",momentos:"momentos",momento:"momento",clima:"clima",setref:"setlist: referencia de prensa",entradaRec:"Entrada de recuerdo",lugar:"Lugar",gira:"Gira",
   numT:"LA NOCHE EN NÚMEROS",numH:"Lo que guardaste",archivos:"archivos",fotos:"fotos",videos:"videos",primera:"primera toma",ultima:"última toma",mas1:"(+1 día)",
   tlT:"HORA POR HORA",tlH:"La línea del día",sigDia:"día siguiente",
   ctxT:"CONTEXTO",ctxH:"Esa noche",elClima:"El clima",laGira:"La gira",elLugar:"El lugar",tuEntrada:"Tu entrada",esaFecha:"Ese día",
@@ -274,18 +274,18 @@ var L = {
   musT:"MÚSICA",musH:"Lo que sonó",canciones:"canciones",verClip:"▶ clip",
   ofT:"MATERIAL OFICIAL",ofH:"Flyers y pósters",credito:"Crédito",verFuente:"ver en la fuente ↗",playlist:"Escuchar la playlist ↗",
   prT:"EN LA PRENSA",prH:"Lo que se escribió",abrir:"abrir nota ↗",
-  peT:"PERSONAL",peH:"Tu historia",tuParte:"Tu parte",faltaParte:"Para completar",faltaTxt:"Lo que ninguna búsqueda puede saber. Completalo en el evento.json y volvé a armar el álbum:",
+  peT:"PERSONAL",peH:"Tu historia",tuParte:"Tu parte",faltaParte:"Para completar",faltaTxt:"Lo que ninguna búsqueda puede saber. Complétalo en el evento.json y vuelve a armar el álbum:",
   con:"Con",personas:"personas",veces:"Veces que lo vi",primera:"Primera vez que lo vi en vivo",fav:"Momento favorito",
   trT:"TRANSPARENCIA",trH:"Lo que no se encontró",trTxt:"Se buscó y no apareció. En vez de inventarlo, queda marcado como sin datos.",
   fuT:"FUENTES",fuH:"De dónde sale cada dato",fuente:"Fuente",confianza:"confianza",
-  tArch:"tus archivos",tWeb:"web",tUsu:"vos",
+  tArch:"tus archivos",tWeb:"web",tUsu:"tú",
   otros:"Otros momentos",localNote:"Álbum local: las fotos y videos no se suben a ningún lado.",armado:"Armado con La vaina de la música · contrato v",
   generado:"Generado con",visor:"Ver foto",cerrar:"Cerrar",
-  vT:"Visor de álbum",vP:"Abrí tu álbum sin instalar nada. Todo pasa en tu navegador: tus fotos y videos no se suben a ningún lado.",
-  v1:"1 · Elegir evento.json",v2:"2 · Elegir la carpeta de fotos y videos",vOpen:"Abrir álbum",vDrop:"Arrastrá acá el evento.json y la carpeta con tus fotos y videos",
+  vT:"Visor de álbum",vP:"Abre tu álbum sin instalar nada. Todo pasa en tu navegador: tus fotos y videos no se suben a ningún lado.",
+  v1:"1 · Elegir evento.json",v2:"2 · Elegir la carpeta de fotos y videos",vOpen:"Abrir álbum",vDrop:"Arrastra aquí el evento.json y la carpeta con tus fotos y videos",
   vOkJson:"evento.json cargado",vNoJson:"Falta el evento.json",vFiles:"archivos en la carpeta",vMissing:"faltan",vBad:"No se pudo leer ese evento.json",
   humedad:"humedad",arT:"EL ARTISTA",elArtista:"El artista",masWiki:"Leer más en Wikipedia ↗",ptipo:{resena:"reseña",cronica:"crónica",nota_previa:"nota previa",anuncio:"anuncio"},ordenVaria:"el orden puede variar",detT:"Fuentes y detalles",detMod:"De dónde sale cada parte",priv:"Privacidad",
-  heic:"Este formato (HEIC) solo lo muestran Safari y algunos navegadores. Exportá las fotos como JPG o abrí el álbum en Safari.",falta:"falta el archivo",videoNo:"Este video está en un formato que tu navegador no reproduce (suele ser HDR del iPhone). Probalo en Safari."}
+  heic:"Este formato (HEIC) solo lo muestran Safari y algunos navegadores. Exportá las fotos como JPG o abre el álbum en Safari.",falta:"falta el archivo",videoNo:"Este video está en un formato que tu navegador no reproduce (suele ser HDR del iPhone). Probalo en Safari."}
 };
 var T = L.es;
 
@@ -818,7 +818,7 @@ function cargador(){
   var tzSel = h("select",{}); var zonas = []; try { zonas = Intl.supportedValuesOf("timeZone"); } catch(e){}
   if (zonas.indexOf(TZ)<0) zonas.unshift(TZ);
   zonas.forEach(function(z){ var o = h("option",{value:z,text:z}); if (z===TZ) o.selected = true; tzSel.appendChild(o); });
-  var drop = h("div",{class:"drop",text:"Arrastrá acá tus fotos y videos del show (o elegilos con los botones)"});
+  var drop = h("div",{class:"drop",text:"Arrastra aquí tus fotos y videos del show (o elígelos con los botones)"});
   var inFiles = h("input",{type:"file",multiple:"multiple",accept:"image/*,video/*,.heic,.heif,.mov",style:"display:none"});
   var inDir = h("input",{type:"file",multiple:"multiple",style:"display:none"}); inDir.setAttribute("webkitdirectory","");
   var bFiles = h("button",{type:"button",text:"Elegir fotos y videos"}), bDir = h("button",{type:"button",text:"Elegir una carpeta"});
@@ -826,7 +826,7 @@ function cargador(){
   var bCopiar = h("button",{type:"button",text:"1 · Copiar el pedido para mi IA"}); bCopiar.disabled = true;
   var bCopiarTodo = h("button",{type:"button",class:"sec",text:"Mi IA no abre links: copiar las instrucciones completas"});
   var estado2 = h("div",{class:"state"});
-  var ta = h("textarea",{placeholder:"Pegá acá todo lo que te respondió la IA (el bloque con el evento.json)",rows:"6"});
+  var ta = h("textarea",{placeholder:"Pega aquí todo lo que te respondió la IA (el bloque con el evento.json)",rows:"6"});
   var inJson = h("input",{type:"file",accept:".json,application/json",style:"display:none"});
   var bJson = h("button",{type:"button",class:"sec",text:"Tengo un evento.json guardado"});
   var bArmar = h("button",{type:"button",text:"Armar mi álbum"}); bArmar.disabled = true;
@@ -863,7 +863,7 @@ function cargador(){
     S.entradas = del.filter(function(x){ return !absorbidos[x.nombre.toLowerCase()]; });
     var aprox = del.filter(function(x){ return x.fuente==="archivo"; }).length;
     estado1.className = "state";
-    estado1.textContent = S.entradas.length ? "✓ "+S.files.length+" archivos cargados · "+S.entradas.length+" son de ese día"+(fecha?"":" (poné la fecha del show para separarlos)")+(aprox? " · "+aprox+" con hora aproximada":"") : (fecha ? "No encontré archivos de esa fecha entre los "+S.files.length+" que cargaste. Revisá la fecha o el huso horario." : "Poné la fecha del show.");
+    estado1.textContent = S.entradas.length ? "✓ "+S.files.length+" archivos cargados · "+S.entradas.length+" son de ese día"+(fecha?"":" (pon la fecha del show para separarlos)")+(aprox? " · "+aprox+" con hora aproximada":"") : (fecha ? "No encontré archivos de esa fecha entre los "+S.files.length+" que cargaste. Revisa la fecha o el huso horario." : "Pon la fecha del show.");
     bCopiar.disabled = !(S.entradas.length && iArt.value.trim() && fecha);
     chequear();
   }
@@ -873,19 +873,19 @@ function cargador(){
     var f = iFecha.value;
     var lineas = mostrar.map(function(x){ var par = S.pares[x.nombre.toLowerCase()]; var hh = x.local.slice(11,16), sig = dia(x.local)!==f; return x.nombre + " · " + (par ? "live (foto + clip "+par+")" : (x.video ? "video" : "foto")) + " · " + hh + (sig ? " (día siguiente)" : ""); });
     return "Quiero armar el álbum de un concierto al que fui.\n\n" +
-      (publicado ? "Leé las instrucciones en este link y seguilas al pie de la letra: "+urlInstr+"\n(Si no podés abrir links, decímelo y te las pego.)\n\n" : "Seguí las instrucciones que te pego al final de este mensaje.\n\n") +
+      (publicado ? "Lee las instrucciones en este link y seguilas al pie de la letra: "+urlInstr+"\n(Si no puedes abrir links, decímelo y te las pego.)\n\n" : "Sigue las instrucciones que te pego al final de este mensaje.\n\n") +
       "Datos del show:\n- Artista: "+iArt.value.trim()+"\n- Fecha: "+f+"\n- Lugar: "+([iLugar.value.trim(),iCiudad.value.trim(),iPais.value.trim()].filter(Boolean).join(", ")||"(no sé)")+"\n- Zona horaria: "+tzSel.value+"\n\n" +
       "Mis archivos ("+e.length+(e.length>mostrar.length?"; te muestro "+mostrar.length+" repartidos a lo largo de la noche":"")+") — nombre · tipo · hora local:\n"+lineas.join("\n")+"\n\n" +
-      "Antes de armar nada, hacéme las 4 preguntas personales en un solo mensaje. Cuando termines, devolveme el evento.json completo en un único bloque de código." +
+      "Antes de armar nada, házme las 4 preguntas personales en un solo mensaje. Cuando termines, devolveme el evento.json completo en un único bloque de código." +
       (publicado ? "" : "\n\n=== INSTRUCCIONES ===\n"+INSTR);
   }
   function copiar(txt, btn, ok){
     function listo(){ var t = btn.textContent; btn.textContent = "✓ Copiado"; estado2.className = "state"; estado2.textContent = ok; setTimeout(function(){ btn.textContent = t; },2500); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(listo).catch(function(){ manual(txt); }); else manual(txt);
   }
-  function manual(txt){ var x = h("textarea",{rows:"8",readonly:"readonly"}); x.value = txt; estado2.className = "state"; estado2.textContent = "Copialo a mano (Ctrl/Cmd + C):"; estado2.appendChild(x); x.focus(); x.select(); }
-  bCopiar.onclick = function(){ copiar(pedido(), bCopiar, "Pegalo en ChatGPT, Claude, Gemini o la IA que uses. Cuando te conteste, volvé acá y pegá la respuesta abajo."); };
-  bCopiarTodo.onclick = function(){ if (!bCopiar.disabled) copiar(pedido() + (publicado ? "\n\n=== INSTRUCCIONES ===\n"+INSTR : ""), bCopiarTodo, "Copiado con las instrucciones adentro. Pegalo en tu IA."); else estado2.textContent = "Primero completá el paso 1."; };
+  function manual(txt){ var x = h("textarea",{rows:"8",readonly:"readonly"}); x.value = txt; estado2.className = "state"; estado2.textContent = "Cópialo a mano (Ctrl/Cmd + C):"; estado2.appendChild(x); x.focus(); x.select(); }
+  bCopiar.onclick = function(){ copiar(pedido(), bCopiar, "Pégalo en ChatGPT, Claude, Gemini o la IA que uses. Cuando te conteste, vuelve aquí y pega la respuesta abajo."); };
+  bCopiarTodo.onclick = function(){ if (!bCopiar.disabled) copiar(pedido() + (publicado ? "\n\n=== INSTRUCCIONES ===\n"+INSTR : ""), bCopiarTodo, "Copiado con las instrucciones adentro. Pégalo en tu IA."); else estado2.textContent = "Primero completa el paso 1."; };
 
   /* ---------- la respuesta de la IA ---------- */
   function extraer(t){
@@ -919,13 +919,13 @@ function cargador(){
   }
   function revisar(){
     var ok = ta.value.trim().length > 20; bArmar.disabled = !(ok && S.files.length);
-    estado3.className = "state"; estado3.textContent = !S.files.length ? "Primero cargá tus fotos y videos (paso 1)." : "";
+    estado3.className = "state"; estado3.textContent = !S.files.length ? "Primero carga tus fotos y videos (paso 1)." : "";
   }
   function armar(txt){
     var d = typeof txt === "string" ? extraer(txt) : txt;
-    if (!d || typeof d !== "object"){ estado3.className = "state bad"; estado3.textContent = "No pude leer la respuesta. Pegá todo el bloque que te dio la IA (empieza con { y termina con }). Si te lo cortó, pedile 'devolvé el JSON completo'."; return; }
+    if (!d || typeof d !== "object"){ estado3.className = "state bad"; estado3.textContent = "No pude leer la respuesta. Pega todo el bloque que te dio la IA (empieza con { y termina con }). Si te lo cortó, pídele 'devuelve el JSON completo'."; return; }
     var r = normalizar(d);
-    if (!r.d.media.length){ estado3.className = "state bad"; estado3.textContent = "La IA nombró archivos que no están entre los que cargaste. Fijate que sean las mismas fotos y videos del paso 1."; return; }
+    if (!r.d.media.length){ estado3.className = "state bad"; estado3.textContent = "La IA nombró archivos que no están entre los que cargaste. Fíjate que sean las mismas fotos y videos del paso 1."; return; }
     estado3.className = "state"; render(r.d);
   }
   bArmar.onclick = function(){ armar(ta.value); };
@@ -952,16 +952,17 @@ function cargador(){
 
   function paso(n, tit, kids){ return h("div",{class:"wz"},[h("div",{class:"wzh"},[h("b",{text:String(n)}),h("h2",{text:tit})])].concat(kids)); }
   app.appendChild(h("div",{class:"loader wiz"},[h("div",{class:"box"},[
-    h("div",{class:"kicker",text:"LA VAINA DE LA MÚSICA"}),h("h1",{text:"Armá el álbum de tu concierto"}),
+    h("div",{class:"kicker",text:"LA VAINA DE LA MÚSICA"}),h("h1",{text:"Arma el álbum de tu concierto"}),
     h("p",{text:"Tres pasos. Tus fotos y videos no se suben a ningún lado: se quedan en tu computadora y se abren en tu navegador."}),
-    paso(1,"Contanos el show y cargá tus archivos",[
+    publicado ? h("p",{class:"wzp"},[document.createTextNode("¿Quieres ver cómo queda? "),h("a",{href:"ejemplo/romeo-santos-panama-2023/index.html",text:"Mira el ejemplo: Romeo Santos, Panamá 2023 →",style:"color:var(--a2)"})]) : null,
+    paso(1,"Cuéntanos el show y carga tus archivos",[
       h("div",{class:"wzg"},[campo("Artista o banda",iArt),campo("Fecha del show",iFecha),campo("Lugar",iLugar),campo("Ciudad",iCiudad),campo("País",iPais),campo("Huso horario",tzSel)]),
       drop,h("div",{class:"steps"},[bFiles,bDir]),estado1,inFiles,inDir]),
-    paso(2,"Pedile el álbum a tu IA",[
-      h("p",{class:"wzp",text:"Copiá el pedido y pegalo en ChatGPT, Claude, Gemini o la que uses. Te va a hacer unas preguntas y te devuelve un bloque de texto."}),
+    paso(2,"Pídele el álbum a tu IA",[
+      h("p",{class:"wzp",text:"Copia el pedido y pégalo en ChatGPT, Claude, Gemini o la que uses. Te va a hacer unas preguntas y te devuelve un bloque de texto."}),
       h("div",{class:"steps"},[bCopiar]),h("div",{class:"steps"},[bCopiarTodo]),
       publicado ? null : h("p",{class:"wzn",text:"Estás viendo esta página desde tu computadora, no desde internet: el pedido va a incluir las instrucciones completas."}), estado2]),
-    paso(3,"Pegá lo que te devolvió y mirá tu álbum",[ta,h("div",{class:"steps"},[bArmar,bJson]),estado3,inJson])])]));
+    paso(3,"Pega lo que te devolvió y mira tu álbum",[ta,h("div",{class:"steps"},[bArmar,bJson]),estado3,inJson])])]));
   revisar();
 }
 })();

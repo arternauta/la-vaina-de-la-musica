@@ -5,7 +5,7 @@ Uso:  python3 herramientas/exportar.py ruta/al/evento.json [--salida mi-album.zi
 
 Incluye: index.html, evento.json y solo los archivos de media/ que el álbum usa.
 No incluye: originales, inventario.json, copias .bak, ni nada fuera de lo que cita el evento.json.
-Antes de compartir, revisá qué piezas se ven (publico:false oculta una pieza) y qué personas aparecen.
+Antes de compartir, revisa qué piezas se ven (publico:false oculta una pieza) y qué personas aparecen.
 """
 import json, os, sys, zipfile
 

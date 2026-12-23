@@ -168,6 +168,23 @@ footer{padding:50px 0 70px;color:var(--muted);font-size:13px;text-align:center;b
 .loader button:disabled{opacity:.35;cursor:default}
 .loader .state{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px;min-height:1.6em}
 .loader .state.bad{color:#ff8b8b}
+.loader.wiz{align-items:start}
+.loader.wiz .box{text-align:left;max-width:760px;padding:30px 0 70px}
+.wz{margin-top:26px;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.wzh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.wzh b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));font-family:var(--mono);flex:none}
+.wzh h2{font-family:var(--disp);font-weight:800;font-size:clamp(20px,3.4vw,28px);text-transform:uppercase}
+.wzg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.wzf{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.wzf input,.wzf select,.wz textarea{background:#0f0d16;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:10px 12px;font:15px var(--body);letter-spacing:0;text-transform:none;width:100%}
+.wz textarea{min-height:130px;resize:vertical}
+.wzp,.wzn{color:#d8d3ee;margin:0 0 4px;max-width:none;text-align:left}
+.wzn{font-size:13px;color:var(--muted)}
+.loader.wiz .steps{justify-content:flex-start}
+.loader button.sec{border-color:var(--line);color:var(--muted)}
+.loader.wiz .state{text-align:left}
+.loader.wiz .state textarea{margin-top:8px}
+
 
 #detBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,16,.7);backdrop-filter:blur(6px);color:var(--muted);font-size:18px;cursor:pointer;opacity:.45;transition:opacity .2s}
 #detBtn:hover,#detBtn:focus-visible{opacity:1;color:var(--fg)}
@@ -248,7 +265,7 @@ var L = {
   fecha:function(dia,d,m,y){return dia+" "+d+" de "+m+" de "+y;},
   tipo:{concierto:"concierto",festival:"festival",show_chico:"show chico",otro:"evento"},
   rol:{principal:"principal",telonero:"telonero",invitado:"invitado",otro:"artista"},
-  foto:"Foto",verCap:"Reproducir este capítulo",verTodo:"Ver los",noche:"Mirá la noche",nocheFin:"Fin de la noche",nocheOtra:"Verla de nuevo",nocheCerrar:"Cerrar",momentos:"momentos",momento:"momento",clima:"clima",setref:"setlist: referencia de prensa",entradaRec:"Entrada de recuerdo",lugar:"Lugar",gira:"Gira",
+  foto:"Foto",verCap:"Reproducir este capítulo",verTodo:"Ver los",noche:"Mira la noche",nocheFin:"Fin de la noche",nocheOtra:"Verla de nuevo",nocheCerrar:"Cerrar",momentos:"momentos",momento:"momento",clima:"clima",setref:"setlist: referencia de prensa",entradaRec:"Entrada de recuerdo",lugar:"Lugar",gira:"Gira",
   numT:"LA NOCHE EN NÚMEROS",numH:"Lo que guardaste",archivos:"archivos",fotos:"fotos",videos:"videos",primera:"primera toma",ultima:"última toma",mas1:"(+1 día)",
   tlT:"HORA POR HORA",tlH:"La línea del día",sigDia:"día siguiente",
   ctxT:"CONTEXTO",ctxH:"Esa noche",elClima:"El clima",laGira:"La gira",elLugar:"El lugar",tuEntrada:"Tu entrada",esaFecha:"Ese día",
@@ -257,18 +274,18 @@ var L = {
   musT:"MÚSICA",musH:"Lo que sonó",canciones:"canciones",verClip:"▶ clip",
   ofT:"MATERIAL OFICIAL",ofH:"Flyers y pósters",credito:"Crédito",verFuente:"ver en la fuente ↗",playlist:"Escuchar la playlist ↗",
   prT:"EN LA PRENSA",prH:"Lo que se escribió",abrir:"abrir nota ↗",
-  peT:"PERSONAL",peH:"Tu historia",tuParte:"Tu parte",faltaParte:"Para completar",faltaTxt:"Lo que ninguna búsqueda puede saber. Completalo en el evento.json y volvé a armar el álbum:",
+  peT:"PERSONAL",peH:"Tu historia",tuParte:"Tu parte",faltaParte:"Para completar",faltaTxt:"Lo que ninguna búsqueda puede saber. Complétalo en el evento.json y vuelve a armar el álbum:",
   con:"Con",personas:"personas",veces:"Veces que lo vi",primera:"Primera vez que lo vi en vivo",fav:"Momento favorito",
   trT:"TRANSPARENCIA",trH:"Lo que no se encontró",trTxt:"Se buscó y no apareció. En vez de inventarlo, queda marcado como sin datos.",
   fuT:"FUENTES",fuH:"De dónde sale cada dato",fuente:"Fuente",confianza:"confianza",
-  tArch:"tus archivos",tWeb:"web",tUsu:"vos",
+  tArch:"tus archivos",tWeb:"web",tUsu:"tú",
   otros:"Otros momentos",localNote:"Álbum local: las fotos y videos no se suben a ningún lado.",armado:"Armado con La vaina de la música · contrato v",
   generado:"Generado con",visor:"Ver foto",cerrar:"Cerrar",
-  vT:"Visor de álbum",vP:"Abrí tu álbum sin instalar nada. Todo pasa en tu navegador: tus fotos y videos no se suben a ningún lado.",
-  v1:"1 · Elegir evento.json",v2:"2 · Elegir la carpeta de fotos y videos",vOpen:"Abrir álbum",vDrop:"Arrastrá acá el evento.json y la carpeta con tus fotos y videos",
+  vT:"Visor de álbum",vP:"Abre tu álbum sin instalar nada. Todo pasa en tu navegador: tus fotos y videos no se suben a ningún lado.",
+  v1:"1 · Elegir evento.json",v2:"2 · Elegir la carpeta de fotos y videos",vOpen:"Abrir álbum",vDrop:"Arrastra aquí el evento.json y la carpeta con tus fotos y videos",
   vOkJson:"evento.json cargado",vNoJson:"Falta el evento.json",vFiles:"archivos en la carpeta",vMissing:"faltan",vBad:"No se pudo leer ese evento.json",
   humedad:"humedad",arT:"EL ARTISTA",elArtista:"El artista",masWiki:"Leer más en Wikipedia ↗",ptipo:{resena:"reseña",cronica:"crónica",nota_previa:"nota previa",anuncio:"anuncio"},ordenVaria:"el orden puede variar",detT:"Fuentes y detalles",detMod:"De dónde sale cada parte",priv:"Privacidad",
-  heic:"Este formato (HEIC) solo lo muestran Safari y algunos navegadores. Exportá las fotos como JPG o abrí el álbum en Safari.",falta:"falta el archivo",videoNo:"Este video está en un formato que tu navegador no reproduce (suele ser HDR del iPhone). Probalo en Safari."}
+  heic:"Este formato (HEIC) solo lo muestran Safari y algunos navegadores. Exportá las fotos como JPG o abre el álbum en Safari.",falta:"falta el archivo",videoNo:"Este video está en un formato que tu navegador no reproduce (suele ser HDR del iPhone). Probalo en Safari."}
 };
 var T = L.es;
 
@@ -745,47 +762,208 @@ if (MODO==="album"){ render(DATOS_EMBEBIDOS); }
 else { cargador(); }
 
 function cargador(){
-  var EVJSON = null, nombres = 0;
   T = L.es;
-  var estado = h("div",{class:"state"}), abrirBtn = h("button",{type:"button",text:T.vOpen}); abrirBtn.disabled = true;
+  var INSTR = /*__INSTR__*/"";
+  var S = {files:[], info:{}, entradas:[], pares:{}};
+  var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){ return "UTC"; } })();
+
+  /* ---------- lectura de fechas dentro de los archivos (nada sale de tu computadora) ---------- */
+  function ix(u, pat, from, to){ to = Math.min(to||u.length, u.length) - pat.length; for (var i=from||0;i<=to;i++){ var ok=true; for (var j=0;j<pat.length;j++){ if (u[i+j]!==pat[j]){ ok=false; break; } } if (ok) return i; } return -1; }
+  function exifFecha(buf){
+    try {
+      var u = new Uint8Array(buf), i = ix(u,[69,120,105,102,0,0]); if (i<0) return null;
+      var t = i+6, le = u[t]===0x49, dv = new DataView(buf);
+      var g16 = function(o){ return dv.getUint16(o,le); }, g32 = function(o){ return dv.getUint32(o,le); };
+      function txt(o){ var r=""; for (var k=0;k<19;k++) r += String.fromCharCode(u[o+k]); return r; }
+      var ifd = t+g32(t+4), n = g16(ifd), ptr = 0, d306 = null;
+      for (var k=0;k<n;k++){ var e = ifd+2+k*12, tag = g16(e); if (tag===0x8769) ptr = g32(e+8); else if (tag===0x132) d306 = txt(t+g32(e+8)); }
+      if (ptr){ var ei = t+ptr, m = g16(ei); for (var q=0;q<m;q++){ var e2 = ei+2+q*12, tg = g16(e2); if (tg===0x9003 || tg===0x9004){ var v = txt(t+g32(e2+8)); if (/^\d{4}:\d\d:\d\d \d\d:\d\d/.test(v)) return v; } } }
+      return d306 && /^\d{4}:\d\d:\d\d \d\d:\d\d/.test(d306) ? d306 : null;
+    } catch(e){ return null; }
+  }
+  function mvhdFecha(buf){
+    try {
+      var u = new Uint8Array(buf), i = ix(u,[109,118,104,100]); if (i<0) return null;
+      var dv = new DataView(buf), ver = u[i+4], sec = ver===1 ? Number(dv.getBigUint64(i+8)) : dv.getUint32(i+8);
+      if (!sec) return null; return new Date(Date.UTC(1904,0,1) + sec*1000);
+    } catch(e){ return null; }
+  }
+  function fmtLocal(d, tz){
+    var p = {}; try { new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(x){ p[x.type]=x.value; }); } catch(e){ return null; }
+    return p.year+"-"+p.month+"-"+p.day+" "+p.hour+":"+p.minute;
+  }
+  function esVideo(n){ return /\.(mov|mp4|m4v|avi|mkv|3gp|mts)$/i.test(n); }
+  function esFoto(n){ return /\.(jpe?g|heic|heif|png|webp|tiff?|dng|gif)$/i.test(n); }
+  function leerFecha(f){
+    var tz = tzSel.value || TZ, video = esVideo(f.name);
+    var partes = video ? [[f.slice(0,1048576)],[f.size>4194304 ? f.slice(f.size-4194304) : null]] : [[f.slice(0,2097152)]];
+    function paso(k){
+      if (k>=partes.length || !partes[k][0]) return Promise.resolve(null);
+      return partes[k][0].arrayBuffer().then(function(buf){
+        if (video){ var d = mvhdFecha(buf); if (d && d.getUTCFullYear()>1990) return {local:fmtLocal(d,tz), fuente:"video"}; }
+        else { var e = exifFecha(buf); if (e) return {local:e.slice(0,4)+"-"+e.slice(5,7)+"-"+e.slice(8,10)+" "+e.slice(11,16), fuente:"exif"}; }
+        return paso(k+1);
+      }).catch(function(){ return paso(k+1); });
+    }
+    return paso(0).then(function(r){ return r || {local:fmtLocal(new Date(f.lastModified),tz), fuente:"archivo"}; });
+  }
+
+  /* ---------- interfaz ---------- */
+  function campo(rot, el){ return h("label",{class:"wzf"},[h("span",{text:rot}),el]); }
+  var iArt = h("input",{type:"text",placeholder:"Ej. Romeo Santos",autocomplete:"off"});
+  var iFecha = h("input",{type:"date"});
+  var iLugar = h("input",{type:"text",placeholder:"Estadio, sala o festival (opcional)"});
+  var iCiudad = h("input",{type:"text",placeholder:"Ciudad"});
+  var iPais = h("input",{type:"text",placeholder:"País"});
+  var tzSel = h("select",{}); var zonas = []; try { zonas = Intl.supportedValuesOf("timeZone"); } catch(e){}
+  if (zonas.indexOf(TZ)<0) zonas.unshift(TZ);
+  zonas.forEach(function(z){ var o = h("option",{value:z,text:z}); if (z===TZ) o.selected = true; tzSel.appendChild(o); });
+  var drop = h("div",{class:"drop",text:"Arrastra aquí tus fotos y videos del show (o elígelos con los botones)"});
+  var inFiles = h("input",{type:"file",multiple:"multiple",accept:"image/*,video/*,.heic,.heif,.mov",style:"display:none"});
+  var inDir = h("input",{type:"file",multiple:"multiple",style:"display:none"}); inDir.setAttribute("webkitdirectory","");
+  var bFiles = h("button",{type:"button",text:"Elegir fotos y videos"}), bDir = h("button",{type:"button",text:"Elegir una carpeta"});
+  var estado1 = h("div",{class:"state"});
+  var bCopiar = h("button",{type:"button",text:"1 · Copiar el pedido para mi IA"}); bCopiar.disabled = true;
+  var bCopiarTodo = h("button",{type:"button",class:"sec",text:"Mi IA no abre links: copiar las instrucciones completas"});
+  var estado2 = h("div",{class:"state"});
+  var ta = h("textarea",{placeholder:"Pega aquí todo lo que te respondió la IA (el bloque con el evento.json)",rows:"6"});
   var inJson = h("input",{type:"file",accept:".json,application/json",style:"display:none"});
-  var inDir  = h("input",{type:"file",multiple:"multiple",style:"display:none"}); inDir.setAttribute("webkitdirectory","");
-  var b1 = h("button",{type:"button",text:T.v1}), b2 = h("button",{type:"button",text:T.v2});
-  var drop = h("div",{class:"drop",text:T.vDrop});
-  function actualizar(){
-    var faltan = 0, tot = 0;
-    if (EVJSON){ (EVJSON.media||[]).forEach(function(m){ tot++; var ok = [m.origen,m.archivo,m.clip,m.origen_clip].some(function(n){ return n && ARCHIVOS[base(n).toLowerCase()]; }); if(!ok) faltan++; }); }
-    var partes = [EVJSON ? "✓ "+T.vOkJson : T.vNoJson, nombres+" "+T.vFiles];
-    if (EVJSON && nombres) partes.push(faltan ? T.vMissing+" "+faltan+"/"+tot : "✓ "+tot+"/"+tot);
-    estado.className = "state"; estado.textContent = partes.join("  ·  ");
-    abrirBtn.disabled = !(EVJSON && nombres);
+  var bJson = h("button",{type:"button",class:"sec",text:"Tengo un evento.json guardado"});
+  var bArmar = h("button",{type:"button",text:"Armar mi álbum"}); bArmar.disabled = true;
+  var estado3 = h("div",{class:"state"});
+  var urlInstr = new URL("instrucciones-ia.txt", location.href).href, publicado = /^https?:/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+
+  function agregar(files){
+    [].forEach.call(files,function(f){ if (esFoto(f.name) || esVideo(f.name)){ if (!ARCHIVOS[f.name.toLowerCase()]) S.files.push(f); ARCHIVOS[f.name.toLowerCase()] = f; } });
+    analizar();
   }
-  function leerJson(f){
-    var r = new FileReader();
-    r.onload = function(){ try { EVJSON = JSON.parse(r.result); if(!EVJSON.evento || !EVJSON.media) throw 0; } catch(e){ EVJSON = null; estado.className="state bad"; estado.textContent = T.vBad; abrirBtn.disabled = true; return; } actualizar(); };
-    r.readAsText(f);
+  function analizar(){
+    var n = S.files.length; if (!n){ estado1.textContent = ""; return; }
+    estado1.className = "state"; estado1.textContent = "Leyendo las fechas de "+n+" archivos…";
+    var pend = S.files.filter(function(f){ return !S.info[f.name.toLowerCase()]; }), hechos = 0, cola = pend.slice(), activos = 0;
+    return new Promise(function(res){
+      function sig(){ while (activos<4 && cola.length){ (function(f){ activos++; leerFecha(f).then(function(r){ S.info[f.name.toLowerCase()] = r; }).then(function(){ activos--; hechos++; if (hechos%20===0) estado1.textContent = "Leyendo fechas… "+hechos+"/"+pend.length; sig(); if (!cola.length && !activos) res(); }); })(cola.shift()); } if (!cola.length && !activos) res(); }
+      sig();
+    }).then(function(){ preparar(); });
   }
-  function agregar(files){ [].forEach.call(files,function(f){ if (/\.json$/i.test(f.name) && /evento/i.test(f.name)) leerJson(f); else if (!/\.json$/i.test(f.name)) { ARCHIVOS[f.name.toLowerCase()] = f; } }); nombres = Object.keys(ARCHIVOS).length; actualizar(); }
+  function dia(l){ return l ? l.slice(0,10) : ""; }
+  function preparar(){
+    var fecha = iFecha.value, list = S.files.map(function(f){ var i = S.info[f.name.toLowerCase()] || {}; return {f:f, nombre:f.name, local:i.local||"", fuente:i.fuente||"", video:esVideo(f.name)}; }).filter(function(x){ return x.local; });
+    list.sort(function(a,b){ return a.local<b.local?-1:1; });
+    var del = list;
+    if (fecha){
+      var sig = new Date(fecha+"T00:00:00Z"); sig.setUTCDate(sig.getUTCDate()+1); var d2 = sig.toISOString().slice(0,10);
+      del = list.filter(function(x){ return dia(x.local)===fecha || (dia(x.local)===d2 && x.local.slice(11,13) < "08"); });
+      del = del.filter(function(x){ return !(dia(x.local)===fecha && x.local.slice(11,13) < "06"); });
+    }
+    /* Live Photos: foto + clip con el mismo nombre y casi la misma hora */
+    var por = {}; del.forEach(function(x){ var k = x.nombre.replace(/\.[^.]+$/,"").toLowerCase(); (por[k] = por[k]||[]).push(x); });
+    S.pares = {}; var absorbidos = {};
+    Object.keys(por).forEach(function(k){ var g = por[k], fo = g.filter(function(x){return !x.video;}), vi = g.filter(function(x){return x.video;}); if (fo.length===1 && vi.length===1 && Math.abs(new Date(fo[0].local.replace(" ","T")) - new Date(vi[0].local.replace(" ","T"))) <= 120000){ S.pares[fo[0].nombre.toLowerCase()] = vi[0].nombre; absorbidos[vi[0].nombre.toLowerCase()] = 1; } });
+    S.entradas = del.filter(function(x){ return !absorbidos[x.nombre.toLowerCase()]; });
+    var aprox = del.filter(function(x){ return x.fuente==="archivo"; }).length;
+    estado1.className = "state";
+    estado1.textContent = S.entradas.length ? "✓ "+S.files.length+" archivos cargados · "+S.entradas.length+" son de ese día"+(fecha?"":" (pon la fecha del show para separarlos)")+(aprox? " · "+aprox+" con hora aproximada":"") : (fecha ? "No encontré archivos de esa fecha entre los "+S.files.length+" que cargaste. Revisa la fecha o el huso horario." : "Pon la fecha del show.");
+    bCopiar.disabled = !(S.entradas.length && iArt.value.trim() && fecha);
+    chequear();
+  }
+  function pedido(){
+    var e = S.entradas, MAXN = 90, mostrar = e;
+    if (e.length > MAXN){ mostrar = []; for (var k=0;k<MAXN;k++) mostrar.push(e[Math.round(k*(e.length-1)/(MAXN-1))]); }
+    var f = iFecha.value;
+    var lineas = mostrar.map(function(x){ var par = S.pares[x.nombre.toLowerCase()]; var hh = x.local.slice(11,16), sig = dia(x.local)!==f; return x.nombre + " · " + (par ? "live (foto + clip "+par+")" : (x.video ? "video" : "foto")) + " · " + hh + (sig ? " (día siguiente)" : ""); });
+    return "Quiero armar el álbum de un concierto al que fui.\n\n" +
+      (publicado ? "Lee las instrucciones en este link y seguilas al pie de la letra: "+urlInstr+"\n(Si no puedes abrir links, decímelo y te las pego.)\n\n" : "Sigue las instrucciones que te pego al final de este mensaje.\n\n") +
+      "Datos del show:\n- Artista: "+iArt.value.trim()+"\n- Fecha: "+f+"\n- Lugar: "+([iLugar.value.trim(),iCiudad.value.trim(),iPais.value.trim()].filter(Boolean).join(", ")||"(no sé)")+"\n- Zona horaria: "+tzSel.value+"\n\n" +
+      "Mis archivos ("+e.length+(e.length>mostrar.length?"; te muestro "+mostrar.length+" repartidos a lo largo de la noche":"")+") — nombre · tipo · hora local:\n"+lineas.join("\n")+"\n\n" +
+      "Antes de armar nada, házme las 4 preguntas personales en un solo mensaje. Cuando termines, devolveme el evento.json completo en un único bloque de código." +
+      (publicado ? "" : "\n\n=== INSTRUCCIONES ===\n"+INSTR);
+  }
+  function copiar(txt, btn, ok){
+    function listo(){ var t = btn.textContent; btn.textContent = "✓ Copiado"; estado2.className = "state"; estado2.textContent = ok; setTimeout(function(){ btn.textContent = t; },2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(listo).catch(function(){ manual(txt); }); else manual(txt);
+  }
+  function manual(txt){ var x = h("textarea",{rows:"8",readonly:"readonly"}); x.value = txt; estado2.className = "state"; estado2.textContent = "Cópialo a mano (Ctrl/Cmd + C):"; estado2.appendChild(x); x.focus(); x.select(); }
+  bCopiar.onclick = function(){ copiar(pedido(), bCopiar, "Pégalo en ChatGPT, Claude, Gemini o la IA que uses. Cuando te conteste, vuelve aquí y pega la respuesta abajo."); };
+  bCopiarTodo.onclick = function(){ if (!bCopiar.disabled) copiar(pedido() + (publicado ? "\n\n=== INSTRUCCIONES ===\n"+INSTR : ""), bCopiarTodo, "Copiado con las instrucciones adentro. Pégalo en tu IA."); else estado2.textContent = "Primero completa el paso 1."; };
+
+  /* ---------- la respuesta de la IA ---------- */
+  function extraer(t){
+    var m = t.match(/```(?:json)?\s*([\s\S]*?)```/i), c = m ? m[1] : t, a = c.indexOf("{"), b = c.lastIndexOf("}");
+    if (a<0 || b<=a) return null; c = c.slice(a,b+1);
+    var intentos = [c, c.replace(/,\s*([}\]])/g,"$1"), c.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,"$1")];
+    for (var i=0;i<intentos.length;i++){ try { return JSON.parse(intentos[i]); } catch(e){} }
+    return null;
+  }
+  function normalizar(d){
+    d.version = d.version || "0.2"; d.evento = d.evento || {};
+    var ev = d.evento; ev.fecha = ev.fecha || iFecha.value; ev.zona_horaria = ev.zona_horaria || tzSel.value; ev.confirmado_por_usuario = true;
+    if (!ev.lugar) ev.lugar = {nombre:iLugar.value.trim(), ciudad:iCiudad.value.trim(), pais:iPais.value.trim()};
+    if (!ev.sets || !ev.sets.length) ev.sets = [{artista:iArt.value.trim(), rol:"principal"}];
+    ev.titulo = ev.titulo || (iArt.value.trim()+(iCiudad.value.trim()?" — "+iCiudad.value.trim():""));
+    d.modulos = d.modulos || {}; d.sin_datos = d.sin_datos || []; d.fuentes = d.fuentes || [];
+    var usados = {}, vistos = 0, perdidos = 0;
+    d.media = (d.media||[]).filter(function(m){
+      var n = (m.origen||m.archivo||"").split(/[\\\/]/).pop().toLowerCase();
+      if (!n || !ARCHIVOS[n]){ perdidos++; return false; } return true;
+    });
+    d.media.forEach(function(m,i){
+      var nombre = (m.origen||m.archivo).split(/[\\\/]/).pop(), key = nombre.toLowerCase();
+      m.origen = nombre; m.id = m.id && !usados[m.id] ? m.id : nombre.replace(/\.[^.]+$/,"")+(usados[nombre]?"_"+i:""); usados[m.id] = 1; usados[nombre] = 1;
+      var par = S.pares[key]; if (par && !m.origen_clip){ m.origen_clip = par; if (m.tipo==="foto" || !m.tipo) m.tipo = "live"; }
+      if (!m.tipo) m.tipo = esVideo(nombre) ? "video" : "foto";
+      if (m.tipo==="live" && !m.origen_clip && !esVideo(nombre)) m.tipo = "foto";
+      var inf = S.info[key]; if (inf && inf.fuente!=="archivo" && inf.local){ m.hora_local = inf.local.slice(11,16); if (dia(inf.local) !== ev.fecha) m.dia_siguiente = true; else delete m.dia_siguiente; }
+    });
+    return {d:d, perdidos:perdidos};
+  }
+  function revisar(){
+    var ok = ta.value.trim().length > 20; bArmar.disabled = !(ok && S.files.length);
+    estado3.className = "state"; estado3.textContent = !S.files.length ? "Primero carga tus fotos y videos (paso 1)." : "";
+  }
+  function armar(txt){
+    var d = typeof txt === "string" ? extraer(txt) : txt;
+    if (!d || typeof d !== "object"){ estado3.className = "state bad"; estado3.textContent = "No pude leer la respuesta. Pega todo el bloque que te dio la IA (empieza con { y termina con }). Si te lo cortó, pídele 'devuelve el JSON completo'."; return; }
+    var r = normalizar(d);
+    if (!r.d.media.length){ estado3.className = "state bad"; estado3.textContent = "La IA nombró archivos que no están entre los que cargaste. Fíjate que sean las mismas fotos y videos del paso 1."; return; }
+    estado3.className = "state"; render(r.d);
+  }
+  bArmar.onclick = function(){ armar(ta.value); };
+  ta.oninput = revisar;
+  bJson.onclick = function(){ inJson.click(); };
+  inJson.onchange = function(){ var f = inJson.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(){ ta.value = r.result; revisar(); if (S.files.length) armar(r.result); }; r.readAsText(f); };
+
+  /* ---------- carga de archivos ---------- */
+  bFiles.onclick = function(){ inFiles.click(); }; bDir.onclick = function(){ inDir.click(); };
+  inFiles.onchange = function(){ agregar(inFiles.files); }; inDir.onchange = function(){ agregar(inDir.files); };
   function recorrer(entry, out, fin){
     if (entry.isFile){ entry.file(function(f){ out.push(f); fin(); },fin); }
     else if (entry.isDirectory){ var rd = entry.createReader(), todos = []; (function leer(){ rd.readEntries(function(es){ if(!es.length){ var pend = todos.length; if(!pend) return fin(); todos.forEach(function(x){ recorrer(x,out,function(){ if(--pend===0) fin(); }); }); } else { todos = todos.concat([].slice.call(es)); leer(); } },fin); })(); }
     else fin();
   }
-  b1.onclick = function(){ inJson.click(); }; b2.onclick = function(){ inDir.click(); };
-  inJson.onchange = function(){ if (inJson.files[0]) leerJson(inJson.files[0]); };
-  inDir.onchange = function(){ agregar(inDir.files); };
   ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
   ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
   drop.addEventListener("drop",function(e){
-    var items = e.dataTransfer.items, out = [], pend = items.length;
-    if (!pend) return;
+    var items = e.dataTransfer.items, out = [], pend = items.length; if (!pend) return;
     [].forEach.call(items,function(it){ var en = it.webkitGetAsEntry && it.webkitGetAsEntry(); if(!en){ if(--pend===0) agregar(out); return; } recorrer(en,out,function(){ if(--pend===0) agregar(out); }); });
   });
-  abrirBtn.onclick = function(){ render(EVJSON); };
-  app.appendChild(h("div",{class:"loader"},[h("div",{class:"box"},[
-    h("div",{class:"kicker",text:"LA VAINA DE LA MÚSICA"}),h("h1",{text:T.vT}),h("p",{text:T.vP}),drop,
-    h("div",{class:"steps"},[b1,b2,abrirBtn]),estado,inJson,inDir])]));
-  actualizar();
+  [iArt,iFecha,tzSel].forEach(function(x){ x.addEventListener("input",function(){ if (x===tzSel){ S.info = {}; } if (S.files.length) analizar(); else preparar(); }); x.addEventListener("change",function(){ if (x===tzSel){ S.info = {}; analizar(); } else preparar(); }); });
+  function chequear(){ bCopiar.disabled = !(S.entradas.length && iArt.value.trim() && iFecha.value); revisar(); }
+
+  function paso(n, tit, kids){ return h("div",{class:"wz"},[h("div",{class:"wzh"},[h("b",{text:String(n)}),h("h2",{text:tit})])].concat(kids)); }
+  app.appendChild(h("div",{class:"loader wiz"},[h("div",{class:"box"},[
+    h("div",{class:"kicker",text:"LA VAINA DE LA MÚSICA"}),h("h1",{text:"Arma el álbum de tu concierto"}),
+    h("p",{text:"Tres pasos. Tus fotos y videos no se suben a ningún lado: se quedan en tu computadora y se abren en tu navegador."}),
+    publicado ? h("p",{class:"wzp"},[document.createTextNode("¿Quieres ver cómo queda? "),h("a",{href:"ejemplo/romeo-santos-panama-2023/index.html",text:"Mira el ejemplo: Romeo Santos, Panamá 2023 →",style:"color:var(--a2)"})]) : null,
+    paso(1,"Cuéntanos el show y carga tus archivos",[
+      h("div",{class:"wzg"},[campo("Artista o banda",iArt),campo("Fecha del show",iFecha),campo("Lugar",iLugar),campo("Ciudad",iCiudad),campo("País",iPais),campo("Huso horario",tzSel)]),
+      drop,h("div",{class:"steps"},[bFiles,bDir]),estado1,inFiles,inDir]),
+    paso(2,"Pídele el álbum a tu IA",[
+      h("p",{class:"wzp",text:"Copia el pedido y pégalo en ChatGPT, Claude, Gemini o la que uses. Te va a hacer unas preguntas y te devuelve un bloque de texto."}),
+      h("div",{class:"steps"},[bCopiar]),h("div",{class:"steps"},[bCopiarTodo]),
+      publicado ? null : h("p",{class:"wzn",text:"Estás viendo esta página desde tu computadora, no desde internet: el pedido va a incluir las instrucciones completas."}), estado2]),
+    paso(3,"Pega lo que te devolvió y mira tu álbum",[ta,h("div",{class:"steps"},[bArmar,bJson]),estado3,inJson])])]));
+  revisar();
 }
 })();
 </script>

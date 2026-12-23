@@ -21,13 +21,13 @@ No lleva datos propios: se arma solo con las piezas que tienen `hora_local`. Las
 
 ## Portada con foto del artista (`evento.portada_externa`) — opcional
 
-Por defecto la portada (hero) es una pieza tuya (`evento.portada`). Si querés una foto del artista que **no es tuya**, va en `evento.portada_externa`:
+Por defecto la portada (hero) es una pieza tuya (`evento.portada`). Si quieres una foto del artista que **no es tuya**, va en `evento.portada_externa`:
 
 - La foto la elige la persona. La IA **nunca la descarga sin que la persona lo pida o lo autorice**. Si hay una con licencia libre (Wikimedia Commons) y de una fecha cercana al show, se prefiere; si no, se puede usar una foto de prensa. El proyecto es de uso personal: lo que se haga con un álbum que se publica o se vende es responsabilidad de quien lo arma.
 - Obligatorios: `archivo` (copia en `media/`), `credito` (autor), `licencia` (ej. "CC BY-SA 2.0" o "uso personal, sin licencia libre") y `url` (página de origen). El validador rechaza la portada si falta alguno.
 - Recomendado: `fecha` (de cuándo es la foto). Se muestra junto al crédito para que no pase por una foto de esa noche: si es de otro año, se dice.
 - La página muestra el crédito y la licencia en el hero, con link al origen. Tiene que quedar visible: es una condición de las licencias.
-- Para lo que no entra acá (pósters, fotos de prensa con derechos) se usa `material_oficial`: solo link y crédito, sin copia.
+- Para lo que no entra aquí (pósters, fotos de prensa con derechos) se usa `material_oficial`: solo link y crédito, sin copia.
 
 ## Búsquedas por defecto
 

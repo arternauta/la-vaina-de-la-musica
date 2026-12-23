@@ -6,7 +6,7 @@ Uso:
 
 Fuente: Open-Meteo, datos históricos (open-meteo.com, licencia CC BY 4.0). Es un MODELO sobre una malla de ~25 km,
 no una estación: sirve para temperatura y humedad, pero puede NO registrar una lluvia local fuerte.
-Por eso la lluvia en mm no se guarda salvo que pidas --lluvia (revisá que coincida con lo que cuenta la prensa).
+Por eso la lluvia en mm no se guarda salvo que pidas --lluvia (revisa que coincida con lo que cuenta la prensa).
 
 Qué se envía a internet: el nombre de la ciudad (o las coordenadas que pases) y las fechas. Nada de tus fotos ni de tu persona.
 """

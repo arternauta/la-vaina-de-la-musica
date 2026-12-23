@@ -1,6 +1,6 @@
 # Feedback de prueba — La vaina de la música
 
-Completá lo que puedas, en pocas palabras. Copiá este archivo y mandalo.
+Completa lo que puedas, en pocas palabras. Copia este archivo y mandalo.
 
 **Tu nombre / equipo:**
 **Fecha:**
